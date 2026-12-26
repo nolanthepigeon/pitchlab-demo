@@ -1,0 +1,26 @@
+name: Full Offline Qualification (Q-00 / D-00 / IVKP-v1)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  offline-qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical byte-exact tree
+        uses: actions/checkout@v4
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Summarize Go package groups
+        run: python3 tools/ci/summarize-go-packages.py
+      - name: Run full offline qualification contracts
+        run: python3 tools/ci/run-affected-contracts.py

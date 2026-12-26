@@ -1,0 +1,30 @@
+name: PR Affected Matrix (Partitioned Go Test Groups)
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  go-test-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          - contracts
+          - controlplane
+          - security
+          - relay_mesh
+          - data_and_quant
+          - api_and_service
+          - release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Execute Go test group (${{ matrix.group }})
+        run: python3 tools/ci/run-go-test-groups.py ${{ matrix.group }}

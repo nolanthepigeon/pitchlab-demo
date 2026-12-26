@@ -1,0 +1,41 @@
+name: IVKP-v1 Surface & Provenance Guard
+
+on:
+  push:
+    paths:
+      - "dist/**"
+      - "edge/v007/**"
+      - "deploy/**"
+      - "contracts/**"
+      - "internal/defense/**"
+      - "internal/qualification/**"
+      - "internal/provenance/**"
+      - "internal/opsrelease/**"
+      - "internal/admission/**"
+      - "internal/controlplane/**"
+      - "internal/ledgerfence/**"
+      - "internal/providers/**"
+      - "internal/web/**"
+  pull_request:
+
+jobs:
+  ivkp-surface-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Provenance DAG & Sealed Manifest
+        run: python3 tools/ci/verify-provenance.py
+      - name: Verify Product Formats & Opaque Commitments
+        run: python3 tools/ci/verify-current-product-formats.py
+      - name: Run Production Surface Guard
+        run: python3 tools/ci/test-production-surface-guard.py
+      - name: Verify Frontend Surface & Request Envelope
+        run: python3 tools/ci/verify-frontend-surface.py
+      - name: Run IVKP-v1 & D-00 Contract Groups
+        run: python3 tools/ci/run-go-test-groups.py contracts controlplane security

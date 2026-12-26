@@ -1,0 +1,29 @@
+name: CI Change-Scope Classifier & Policy Self-Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    paths:
+      - "tools/ci/**"
+      - ".github/workflows/**"
+
+jobs:
+  change-scope-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run CI policy unit tests
+        run: python3 -m unittest discover -s tools/ci/tests -v
+      - name: Verify tracked files classify cleanly (fail-closed)
+        run: |
+          python3 tools/ci/classify-pr-changes.py $(git ls-files) > /dev/null
+          python3 tools/ci/plan-pr-checks.py internal/service/state_fence.go dist/api.js

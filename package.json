@@ -1,0 +1,12 @@
+{
+  "name": "pitchlab-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:deploy": "node tools/build-deploy.mjs",
+    "package:deploy": "node tools/package-deploy.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

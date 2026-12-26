@@ -1,0 +1,11 @@
+{
+  "pages": "cd0086b0",
+  "worker": "wenyin-v007-api-216354",
+  "worker_versions": [
+    {
+      "version_id": "edf46b10-fa0f-4c7e-ae3d-5586f560d190",
+      "percentage": 100
+    }
+  ],
+  "deployed": "2026-12-24T09:03:40.555534Z"
+}

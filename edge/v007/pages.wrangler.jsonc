@@ -1,0 +1,11 @@
+{
+  "name": "wenyin-v007-216354",
+  "compatibility_date": "2026-12-23",
+  "pages_build_output_dir": "./site",
+  "services": [
+    {
+      "binding": "V007_API",
+      "service": "wenyin-v007-api-216354"
+    }
+  ]
+}

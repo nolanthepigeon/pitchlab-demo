@@ -1,0 +1,31 @@
+name: I-01 Control Plane, Ledger Fence & Strict Codec Gate
+
+on:
+  push:
+    paths:
+      - "internal/controlplane/**"
+      - "internal/admission/**"
+      - "internal/ledgerfence/**"
+      - "internal/strictcodec/**"
+      - "internal/cas/**"
+      - "internal/db/**"
+      - "internal/service/state_fence*"
+      - "internal/api/state_envelope*"
+      - "internal/api/security_gate*"
+  pull_request:
+
+jobs:
+  control-plane-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Q-00 Preflight Gate
+        run: go run ./cmd/server --preflight-only
+      - name: Run Control Plane, Security & Service State Fence Suites
+        run: python3 tools/ci/run-go-test-groups.py controlplane security api_and_service

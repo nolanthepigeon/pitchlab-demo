@@ -1,0 +1,8 @@
+.goal-profile .ob-g>.wide{min-width:0}
+.goal-profile #ob-src-val[hidden]{display:none}
+.goal-profile .ob-q [data-fld="preference"] .qo{grid-template-columns:minmax(0,1fr)}
+.goal-profile .ob-q [data-fld^="behavior"] .qo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.goal-profile .ob-q button{white-space:normal;overflow-wrap:anywhere}
+.my-account .prof .kt[data-portrait]{table-layout:fixed}
+.my-account .prof .kt[data-portrait] td{white-space:normal;overflow-wrap:anywhere}
+.my-account .prof .kt[data-portrait] td:first-child{width:42%}

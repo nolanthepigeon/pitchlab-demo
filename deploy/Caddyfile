@@ -1,0 +1,10 @@
+# Managed by PitchLab installer
+# 将 your-domain.com 替换为已解析到本服务器公网 IP 的域名
+# 解析完成并开放 80 和 443 端口后，核实 HTTPS 证书是否已签发
+your-domain.com {
+    encode gzip zstd
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Real-IP {remote_host}
+    }
+}

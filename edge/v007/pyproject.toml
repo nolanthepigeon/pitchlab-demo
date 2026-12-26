@@ -1,0 +1,8 @@
+[project]
+name = "test-only-password-lab"
+version = "0.0.0"
+requires-python = ">=3.14"
+dependencies = ["cryptography"]
+
+[dependency-groups]
+dev = ["workers-py>=1.9"]

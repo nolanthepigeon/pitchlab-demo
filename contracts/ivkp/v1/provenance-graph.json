@@ -1,0 +1,363 @@
+{
+  "schema_version": "pitchlab.provenance-graph.v2",
+  "release_version": "2026.12.26-qualified.v2",
+  "graph_sha256": "7d171e1f50d7e2d44cde553ec58be9ed8e6852c68cd9c3414d11bdc955bb7ea8",
+  "nodes": [
+    {
+      "id": "pkg.strictcodec",
+      "owner_role": "codec-owner",
+      "root_path": "internal/strictcodec",
+      "parents": [],
+      "file_count": 111,
+      "tree_sha256": "d3d2a0f8ab6d1aad58140e2aec8f6d10a0b976f3e35fb0d07c45b14165c6c22c",
+      "node_sha256": "0ef36bfb08d3bc5e5f7e6a3d10b9c9cebb671ca6bc9e09eeac5947b02f8a3bcc",
+      "required": true
+    },
+    {
+      "id": "pkg.auth",
+      "owner_role": "auth-owner",
+      "root_path": "internal/auth",
+      "parents": [],
+      "file_count": 29,
+      "tree_sha256": "1d3a7ef7f8a296d3072543c0d0966d4851d1179d762f977e2cb483cce8a737d2",
+      "node_sha256": "754956925641813da7b43aacd53fa3e67932686f4f0ce241bee468a43945d0ac",
+      "required": true
+    },
+    {
+      "id": "pkg.policyeval",
+      "owner_role": "policy-owner",
+      "root_path": "internal/policyeval",
+      "parents": [],
+      "file_count": 3304,
+      "tree_sha256": "b9aeaefb829aafc1cf133b6cb10e752509e6b6c370941d5aea48d0fd5b9698e9",
+      "node_sha256": "262ef5c774ade87e8b523a8aa4f1a2ac44505fe02fc5927646de299067c27e88",
+      "required": true
+    },
+    {
+      "id": "pkg.dispatch",
+      "owner_role": "dispatch-owner",
+      "root_path": "internal/dispatch",
+      "parents": [],
+      "file_count": 2,
+      "tree_sha256": "05e972f82cc18a31fd53d5f35cc3dda0c38957a80781c97b4f89e3a274b5e95f",
+      "node_sha256": "9a9e3fc8f7e0c4638998062000678e10dc1144dcdc0c8392bdc52deb00721907",
+      "required": true
+    },
+    {
+      "id": "pkg.clearing",
+      "owner_role": "clearing-owner",
+      "root_path": "internal/clearing",
+      "parents": [
+        "pkg.policyeval",
+        "pkg.dispatch"
+      ],
+      "file_count": 7,
+      "tree_sha256": "e1361fc4f288aec6a33b9beda3586ba04f71dd57bb59069bd6d7c4fa94e0468b",
+      "node_sha256": "440b6b4fabb5546aacf9537b7f6ee754ed95dde65448a25f768663b6f7bdfd2e",
+      "required": true
+    },
+    {
+      "id": "pkg.exposure",
+      "owner_role": "exposure-owner",
+      "root_path": "internal/exposure",
+      "parents": [
+        "pkg.clearing",
+        "pkg.dispatch"
+      ],
+      "file_count": 7,
+      "tree_sha256": "a5ef81add860655312fc995635bb1e02cce44e65dfaab6d271e46130b82caee4",
+      "node_sha256": "c665ce372c5740681d297f7f1ef7dab0d31220e46c590fdd2e64cb5926a2e79e",
+      "required": true
+    },
+    {
+      "id": "pkg.quotebook",
+      "owner_role": "quotebook-owner",
+      "root_path": "internal/quotebook",
+      "parents": [
+        "pkg.exposure",
+        "pkg.dispatch"
+      ],
+      "file_count": 7,
+      "tree_sha256": "67f6a9932d5654a83011e53716ade8a0c6d072b3194dae4b61fcbbf63c39055c",
+      "node_sha256": "4f8a0066abe75f9af269cec807f0f22e64ca3aa0d6d2439eb3b39b42a2bc6f4d",
+      "required": true
+    },
+    {
+      "id": "pkg.riskgate",
+      "owner_role": "riskgate-owner",
+      "root_path": "internal/riskgate",
+      "parents": [
+        "pkg.quotebook",
+        "pkg.dispatch"
+      ],
+      "file_count": 7,
+      "tree_sha256": "f515bed82a2fb921475feb7a60624876eda698211d1c87a0e812f66d94a0bf46",
+      "node_sha256": "0df4bc106b1db979364869a96d525c00e555bb37bc02f777de4763c6dadd7a52",
+      "required": true
+    },
+    {
+      "id": "pkg.stategraph",
+      "owner_role": "stategraph-owner",
+      "root_path": "internal/stategraph",
+      "parents": [
+        "pkg.riskgate",
+        "pkg.dispatch"
+      ],
+      "file_count": 7,
+      "tree_sha256": "18209c367043a7ef19404e43d8bad3ae2d83b1ce64a22a1ab9d22c406ea58998",
+      "node_sha256": "36f7b990a6e00ed69e9da08bb566e6f41b262768a0d6e0ad9715083c81c3c05b",
+      "required": true
+    },
+    {
+      "id": "pkg.reconcile",
+      "owner_role": "reconcile-owner",
+      "root_path": "internal/reconcile",
+      "parents": [
+        "pkg.stategraph",
+        "pkg.dispatch"
+      ],
+      "file_count": 7,
+      "tree_sha256": "129c95614d34b8d3dfa04c0c4efc4731f71b5d7397f81210d752a88147d381f6",
+      "node_sha256": "c7c5193dae9fe9319099ffe16b7be0b95a1475dec22639b4bd786d12dc68e6b9",
+      "required": true
+    },
+    {
+      "id": "pkg.cas",
+      "owner_role": "cas-owner",
+      "root_path": "internal/cas",
+      "parents": [
+        "pkg.strictcodec"
+      ],
+      "file_count": 2,
+      "tree_sha256": "a6735462cb8e2bfe8f87d847260559e5018e06a1d1f6d31fd931d4b78291d36a",
+      "node_sha256": "eaefd362ad1e7d4ac92f5fcc0d57f81696aa2c3cfad9a8e511c5e44b4f69be57",
+      "required": true
+    },
+    {
+      "id": "pkg.provenance",
+      "owner_role": "provenance-owner",
+      "root_path": "internal/provenance",
+      "parents": [],
+      "file_count": 3,
+      "tree_sha256": "a237a8318f3a8a2cd945a13bb197f37621e871e5e9721f255e476e179b3e8333",
+      "node_sha256": "651ee62c64f08d846715e7f332d07135f720c3834f919079e76befb213a988af",
+      "required": true
+    },
+    {
+      "id": "pkg.qualification",
+      "owner_role": "qualification-owner",
+      "root_path": "internal/qualification",
+      "parents": [
+        "pkg.provenance"
+      ],
+      "file_count": 4,
+      "tree_sha256": "7d834b588da36308e203b08e5a96ac56f3cbaad388bd439b0a7ad2a00bb8e2d4",
+      "node_sha256": "e8c166c6fd2810f9187fc60a4f193504f739dbb4f8e2ffb6d92c343c2e5dfb7c",
+      "required": true
+    },
+    {
+      "id": "pkg.opsrelease",
+      "owner_role": "opsrelease-owner",
+      "root_path": "internal/opsrelease",
+      "parents": [
+        "pkg.qualification",
+        "pkg.provenance"
+      ],
+      "file_count": 2,
+      "tree_sha256": "6df7181f2c62d225f187a820a8610babae4c51051419eb8b41300c2cbc79a099",
+      "node_sha256": "6b221fd9cf6e19d4d42ac1c46df0237aa257fb8900fd11494c8c5f2558d6ef58",
+      "required": true
+    },
+    {
+      "id": "pkg.admission",
+      "owner_role": "admission-owner",
+      "root_path": "internal/admission",
+      "parents": [
+        "pkg.strictcodec"
+      ],
+      "file_count": 2,
+      "tree_sha256": "b2a4d9c2362e27c18edc462a143ee7416ef02d15237b75f47630dc4ca8852b9e",
+      "node_sha256": "7a555c7d21aa94f5484289e3f09d000175080513b1be753de1b127ed8b6e309e",
+      "required": true
+    },
+    {
+      "id": "pkg.controlplane",
+      "owner_role": "controlplane-owner",
+      "root_path": "internal/controlplane",
+      "parents": [
+        "pkg.admission",
+        "pkg.cas"
+      ],
+      "file_count": 2,
+      "tree_sha256": "947e44741b95b49152cc22efd1eefe568bb50b883d0896b87bc1b6c79e82949f",
+      "node_sha256": "9eae4d2850045f17cf8570f65e87baeaec102c238346df7a46487d34fd7fb093",
+      "required": true
+    },
+    {
+      "id": "pkg.ledgerfence",
+      "owner_role": "ledgerfence-owner",
+      "root_path": "internal/ledgerfence",
+      "parents": [
+        "pkg.strictcodec"
+      ],
+      "file_count": 2,
+      "tree_sha256": "757d1e65fe1ce7ce995d4839191762d86c15e0175ee87957ba36100f58124dab",
+      "node_sha256": "7c98c7b05020aa8c741eee09a8ec0e62cfacf03d811798e7f00976e0022e2e0e",
+      "required": true
+    },
+    {
+      "id": "pkg.quant",
+      "owner_role": "quant-calibration-owner",
+      "root_path": "internal/quant",
+      "parents": [
+        "pkg.reconcile",
+        "pkg.dispatch"
+      ],
+      "file_count": 23,
+      "tree_sha256": "03a44973f8e4b5a176e2dc6e72a82447e2119b736cc055d10ed33d8f55cb0df0",
+      "node_sha256": "3547e3a3046780a70f46d4cfb07e53c6a928315448ed62f39bcdfa64de435964",
+      "required": true
+    },
+    {
+      "id": "pkg.providers",
+      "owner_role": "providers-owner",
+      "root_path": "internal/providers",
+      "parents": [
+        "pkg.quant"
+      ],
+      "file_count": 15,
+      "tree_sha256": "f1bcbe6972f6e1248605cdd389b827ff4c546f191812573e955a317e35ae00a3",
+      "node_sha256": "019c3320191cb1722d742b3f3fa135d8d574ca7a0b389e84defe65d3f8ca15ae",
+      "required": true
+    },
+    {
+      "id": "pkg.db",
+      "owner_role": "storage-owner",
+      "root_path": "internal/db",
+      "parents": [],
+      "file_count": 10,
+      "tree_sha256": "8756efa4cc52f6f1b8cb04a70fdb7eb7a64b95741b30d3b23b0535ae45dcc767",
+      "node_sha256": "57c57a6924d5298b8a3cc8e66ee7a0030d9f7f48b7a5e7d3ad4dbda5dd41f019",
+      "required": true
+    },
+    {
+      "id": "pkg.web",
+      "owner_role": "web-embed-owner",
+      "root_path": "internal/web",
+      "parents": [],
+      "file_count": 4,
+      "tree_sha256": "dc38effb51161a0696800dba392a1deb78f41806ec70a4de119424f0a048851f",
+      "node_sha256": "34dce923061ff1f089a4c27579240d90134d76d62873d069d95f67e4fea331b9",
+      "required": true
+    },
+    {
+      "id": "pkg.defense",
+      "owner_role": "defense-owner",
+      "root_path": "internal/defense",
+      "parents": [
+        "pkg.qualification",
+        "pkg.provenance",
+        "pkg.controlplane",
+        "pkg.strictcodec",
+        "pkg.quant",
+        "pkg.providers",
+        "pkg.auth",
+        "pkg.reconcile"
+      ],
+      "file_count": 344,
+      "tree_sha256": "cf46f654b4913a05be5fa5e60413b2754eea02819262821db40e2f610dd1b578",
+      "node_sha256": "f5272607cae770211844d1be1df79fd312f0904a33c4cbe3bf9bba83e23a4c6f",
+      "required": true
+    },
+    {
+      "id": "pkg.service",
+      "owner_role": "service-owner",
+      "root_path": "internal/service",
+      "parents": [
+        "pkg.db",
+        "pkg.quant",
+        "pkg.providers",
+        "pkg.ledgerfence"
+      ],
+      "file_count": 44,
+      "tree_sha256": "353bec1ff1aa5762c5239b885b902e19d181a8842e67830a3f5e56dbcc251d7e",
+      "node_sha256": "b40f42c6480d7adb59397764bc827f87963529d5a66878b8403f68c28ce258da",
+      "required": true
+    },
+    {
+      "id": "pkg.api",
+      "owner_role": "api-owner",
+      "root_path": "internal/api",
+      "parents": [
+        "pkg.service",
+        "pkg.defense",
+        "pkg.web",
+        "pkg.strictcodec",
+        "pkg.auth",
+        "pkg.reconcile"
+      ],
+      "file_count": 413,
+      "tree_sha256": "0cc2e57ac8078b0b662e6f0c3bdbd7cba1bf138676e17e41006bddcc50abad34",
+      "node_sha256": "a17d7a5470d1222d15b5a5035165443269785e458dbe2eedc5b2edef0794fbf8",
+      "required": true
+    },
+    {
+      "id": "pkg.deploy.d00",
+      "owner_role": "deploy-owner",
+      "root_path": "deploy/d00",
+      "parents": [
+        "pkg.opsrelease",
+        "pkg.admission"
+      ],
+      "file_count": 2,
+      "tree_sha256": "e988b8a0bdba1b7851793a69de296e147d6ae6b1efd0619ff88a6ad0b81348b7",
+      "node_sha256": "62dc302450672569ef31e0a51a66b5b7e0f30b13f1cd18e5f922b1e6f3563b02",
+      "required": true
+    },
+    {
+      "id": "surface.v007.ui",
+      "owner_role": "surface-owner",
+      "root_path": "dist/v007",
+      "parents": [],
+      "file_count": 13,
+      "tree_sha256": "91be3b7a6e0e7b31bcda92bd0fe9542d93b62c4f400e0327e5b309659a13856b",
+      "node_sha256": "c66946c0ab7e9b5939d5941df25ebcbee17907b865285127eb068784d01adfae",
+      "required": true
+    },
+    {
+      "id": "surface.v007.teams",
+      "owner_role": "surface-owner",
+      "root_path": "dist/teams",
+      "parents": [],
+      "file_count": 132,
+      "tree_sha256": "7a393eb10ef5de9a44a49d5c4339a4fdf444b3df78aa3a63b15dacfdfa4b3231",
+      "node_sha256": "08b9618e21228522069472075af5473e9018e412b2d7ac131a87e0a90f66e096",
+      "required": true
+    },
+    {
+      "id": "surface.v007.edge",
+      "owner_role": "edge-owner",
+      "root_path": "edge/v007",
+      "parents": [
+        "surface.v007.ui"
+      ],
+      "file_count": 96,
+      "tree_sha256": "e0081a7f0a09138ea388d812664ddca0923ea99763db5e15de6b49c5ed0596e6",
+      "node_sha256": "8276a5e5b9c31ffcde8a82cb644d55c190c3637484017739b2c916b083dac336",
+      "required": true
+    },
+    {
+      "id": "tools.ci",
+      "owner_role": "ci-owner",
+      "root_path": "tools/ci",
+      "parents": [
+        "pkg.qualification",
+        "pkg.provenance"
+      ],
+      "file_count": 14,
+      "tree_sha256": "bb7642b2b276d2759dce5dc4b018745c856031f07b281e125e0bfbcfdcd09504",
+      "node_sha256": "1a732cde6a5a56b97d9cf52a0f7e22bf44a6db39ca5c6c8976e579b8b2dc0f3e",
+      "required": true
+    }
+  ]
+}

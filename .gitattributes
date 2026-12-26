@@ -1,0 +1,4 @@
+# Preserve exact canonical byte sequences across platforms so IVKP-v1
+# sealed-manifest.json SHA-256 verification remains deterministic on Windows,
+# Linux, and macOS checkouts without CRLF/LF rewriting.
+* -text

@@ -1,0 +1,51 @@
+# 稳茵量化风控沙盘 | 正式部署配置
+# Linux 安装器首次写入独立管理员口令。手工部署请另存为 config.yaml 并设置口令。
+# 同名大写环境变量优先于此文件。勿将含密钥的配置放在网页目录。
+
+addr: "127.0.0.1:8080"
+base_url: "https://your-domain.com"
+cookie_secure: true
+static_dir: ""                    # 正式部署使用二进制内置网页
+db_path: "./data/pitchlab.db"
+jwt_secret: ""                    # 留空自动保存在 data/.jwt_secret，手填需至少 32 字节
+
+admin_username: "admin"
+admin_password: ""                # 12–72 字节；修改后重启生效
+allow_demo_users: false           # 仅允许在隔离的本机测试库启用
+
+# 短信可选 disabled / aliyun / tencent / custom_http，mock 仅限本地演示
+sms_provider: "disabled"
+sms_access_key: ""
+sms_secret_key: ""
+sms_sdk_app_id: ""                # 腾讯云短信应用的 SDK AppID，按字符串填写
+sms_sign_name: ""                 # 服务商已审核的签名
+sms_template_code: ""             # 阿里云或腾讯云短信模板 ID
+sms_custom_url: ""                # HTTPS 网关
+sms_rate_phone_sec: 60
+sms_rate_ip_hourly: 40
+
+# 只用于会员及积分订单。manual_qr 为人工核对，epay 为兼容聚合支付。
+# wechat / alipay 需要受信任的签名代理，不能直接接收官方原始回调。
+pay_provider: "manual_qr"
+pay_allow_mock_confirm: false
+pay_qr_wechat_url: ""             # 运营方控制的 HTTPS 图片地址
+pay_qr_alipay_url: ""
+pay_notify_url: "https://your-domain.com"
+wechat_api_key: ""                # 微信代理专用 HMAC 共享密钥
+alipay_webhook_secret: ""         # 支付宝代理专用 HMAC 共享密钥
+epay_url: ""                      # 兼容聚合收银台的根地址
+epay_pid: ""
+epay_key: ""
+
+# 优先在后台配置并测试 AI 报告引擎，使用 OpenAI 兼容接口
+llm_base_url: "https://api.deepseek.com/v1"
+llm_api_key: ""
+llm_model: "deepseek-chat"
+
+# 正式库默认无演示赛程。启用商业指数时需映射本站赛事 ID 与字段。
+sports_api_key: ""
+sports_api_base_url: "https://v3.football.api-sports.io"
+index_provider: "synthetic"       # synthetic 合成指数，commercial 商业接口
+commercial_index_url: ""
+commercial_index_key: ""
+sync_interval_minutes: 15

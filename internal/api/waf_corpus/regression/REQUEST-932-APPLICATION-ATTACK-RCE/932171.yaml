@@ -1,0 +1,76 @@
+---
+meta:
+  author: "Franziska Bühler, azurit, Felipe Zipitria"
+  description: "Remote Command Execution: Shellshock (CVE-2014-6271)"
+rule_id: 932171
+tests:
+  - test_id: 1
+    desc: "Test for '() {' in ARGS_NAMES"
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Host: localhost
+            Proxy-Connection: keep-alive
+            User-Agent: "OWASP CRS test agent"
+          method: GET
+          port: 80
+          uri: "/get?%28%29%20%7B"
+          version: HTTP/1.1
+        output:
+          log:
+            expect_ids: [932171]
+  - test_id: 2
+    desc: "Test for '() {' in ARGS"
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Host: localhost
+            Proxy-Connection: keep-alive
+            User-Agent: "OWASP CRS test agent"
+          method: GET
+          port: 80
+          uri: "/get?arg=%28%29%20%7B"
+          version: HTTP/1.1
+        output:
+          log:
+            expect_ids: [932171]
+  - test_id: 3
+    desc: "Test for '() {' in JSON body key (ARGS_NAMES with 'json.' prefix)"
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Host: localhost
+            Content-Type: application/json
+            User-Agent: "OWASP CRS test agent"
+          method: POST
+          port: 80
+          uri: "/post"
+          data: '{ "() { :; }":"foo" }'
+          version: HTTP/1.1
+        output:
+          log:
+            expect_ids: [932171]
+  - test_id: 4
+    desc: |
+      True negative - Argument with empty-looking parentheses in the middle of a sentence
+      Payload: Order (2) {blue} shirts and a hat
+    stages:
+      - input:
+          dest_addr: "127.0.0.1"
+          method: "GET"
+          port: 80
+          headers:
+            User-Agent: "OWASP CRS test agent"
+            Host: "localhost"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          uri: "/get?arg=Order%20%282%29%20%7Bblue%7D%20shirts%20and%20a%20hat"
+          version: "HTTP/1.1"
+        output:
+          log:
+            no_expect_ids: [932171]

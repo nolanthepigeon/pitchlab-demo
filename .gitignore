@@ -1,0 +1,14 @@
+PitchLab-demo.mp4
+*.zip
+node_modules/
+.deploy/
+.build/
+.deploy-package/
+build/
+data/
+*.tar.gz
+*.docx
+.env
+config.yaml
+internal/web/dist_prod/*
+!internal/web/dist_prod/.keep

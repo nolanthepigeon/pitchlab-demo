@@ -1,0 +1,69 @@
+{
+  "schema_version": "pitchlab.go-test-groups.v1",
+  "groups": {
+    "contracts": {
+      "timeout_sec": 60,
+      "packages": [
+        "pitchlab/contracts/ivkp/v1",
+        "pitchlab/deploy/d00"
+      ]
+    },
+    "controlplane": {
+      "timeout_sec": 90,
+      "packages": [
+        "pitchlab/internal/admission",
+        "pitchlab/internal/cas",
+        "pitchlab/internal/controlplane",
+        "pitchlab/internal/opsrelease",
+        "pitchlab/internal/provenance",
+        "pitchlab/internal/qualification",
+        "pitchlab/internal/policyeval",
+        "pitchlab/internal/dispatch"
+      ]
+    },
+    "security": {
+      "timeout_sec": 90,
+      "packages": [
+        "pitchlab/internal/auth",
+        "pitchlab/internal/defense",
+        "pitchlab/internal/ledgerfence",
+        "pitchlab/internal/strictcodec",
+        "pitchlab/internal/web"
+      ]
+    },
+    "relay_mesh": {
+      "timeout_sec": 120,
+      "packages": [
+        "pitchlab/internal/clearing",
+        "pitchlab/internal/exposure",
+        "pitchlab/internal/quotebook",
+        "pitchlab/internal/riskgate",
+        "pitchlab/internal/stategraph",
+        "pitchlab/internal/reconcile"
+      ]
+    },
+    "data_and_quant": {
+      "timeout_sec": 90,
+      "packages": [
+        "pitchlab/internal/config",
+        "pitchlab/internal/db",
+        "pitchlab/internal/providers",
+        "pitchlab/internal/quant"
+      ]
+    },
+    "api_and_service": {
+      "timeout_sec": 120,
+      "packages": [
+        "pitchlab/internal/api",
+        "pitchlab/internal/service"
+      ]
+    },
+    "release": {
+      "timeout_sec": 60,
+      "packages": [
+        "pitchlab/cmd/server",
+        "pitchlab/scripts"
+      ]
+    }
+  }
+}

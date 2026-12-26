@@ -1,0 +1,45 @@
+{
+  "schema_version": "pitchlab.ivkp.raw-json-negatives.v1",
+  "cases": [
+    {
+      "id": "duplicate-top-level-key",
+      "raw": "{\"subject_sha256\":\"a\",\"subject_sha256\":\"b\",\"scope\":\"ai.agent.chat\"}"
+    },
+    {
+      "id": "duplicate-nested-key",
+      "raw": "{\"meta\":{\"state\":\"APPROVED\",\"state\":\"PENDING\"}}"
+    },
+    {
+      "id": "lone-high-surrogate",
+      "raw": "{\"note\":\"\\ud800x\"}"
+    },
+    {
+      "id": "lone-low-surrogate",
+      "raw": "{\"note\":\"\\udc00\"}"
+    },
+    {
+      "id": "double-high-surrogate",
+      "raw": "{\"note\":\"\\ud800\\ud800\"}"
+    },
+    {
+      "id": "escaped-backslash-before-low-surrogate",
+      "raw": "{\"note\":\"\\ud800\\\\udc00\"}"
+    },
+    {
+      "id": "trailing-object",
+      "raw": "{\"scope\":\"ai.agent.chat\"}{\"extra\":1}"
+    },
+    {
+      "id": "utf8-bom-prefix",
+      "base64": "77u/eyJzY29wZSI6ImFpLmFnZW50LmNoYXQifQ=="
+    },
+    {
+      "id": "invalid-utf8-sequence",
+      "base64": "eyJub3RlIjoi/yJ9"
+    },
+    {
+      "id": "empty-whitespace",
+      "raw": "   \n\t  "
+    }
+  ]
+}

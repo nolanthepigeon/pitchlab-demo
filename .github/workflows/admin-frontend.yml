@@ -1,0 +1,36 @@
+name: Frontend Bundle, Surface Readback & V007 Overlay Verification
+
+on:
+  push:
+    paths:
+      - "dist/**"
+      - "tools/build-deploy.mjs"
+      - "internal/web/**"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+
+jobs:
+  frontend-surface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify frontend surface & request envelope contract
+        run: python3 tools/ci/verify-frontend-surface.py
+      - name: Install build dependencies and emit surface-readback.json
+        run: |
+          npm ci --ignore-scripts
+          node tools/build-deploy.mjs
+          test -f .deploy/surface-readback.json
+      - name: Verify Go web surface readback verifier
+        run: go test -count=1 ./internal/web

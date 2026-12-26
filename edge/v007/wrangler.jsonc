@@ -1,0 +1,34 @@
+{
+  "name": "wenyin-v007-api-216354",
+  "main": "src/main.py",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "STORE",
+        "class_name": "V007"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "V007"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": "pitchlab.opaque-invariants.v1",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "table_digest": "223ead12f3e5f2a6c3c9feeae2998c27d448a2828d2de079cbb6534c5068995e",
+  "commitments": [
+    {
+      "id": "inv.01.root.tree",
+      "scope": "manifest.root",
+      "domain_salt": "salt-root-20261226",
+      "expected_sha256": "40f0a0c408a9e205e2a99117b48b8b6bb44cce026c067646468ff576e8e19fa1"
+    },
+    {
+      "id": "inv.02.v007.tree",
+      "scope": "manifest.v007",
+      "domain_salt": "salt-v007-20261226",
+      "expected_sha256": "5744640911ead8d0ec8047543899f20cadcb0b54ce644d14c70cba608a6c44fd"
+    },
+    {
+      "id": "inv.03.frontend.tree",
+      "scope": "manifest.frontend",
+      "domain_salt": "salt-fe-20261226",
+      "expected_sha256": "f9dd27e1274d727acf491d2b0b10448514dc4d1312676768c03486344d3bf8d8"
+    },
+    {
+      "id": "inv.04.deploy.tree",
+      "scope": "manifest.deploy",
+      "domain_salt": "salt-dep-20261226",
+      "expected_sha256": "537fa65399581c2e8db2bb3e5ecf7270ef3f90997c378bf214784c7aeb9f6b0d"
+    },
+    {
+      "id": "inv.05.v007.portrait",
+      "scope": "surface.portrait",
+      "domain_salt": "salt-por-20261226",
+      "expected_sha256": "d1e7de8e87d58d791944ad7311e14a30fbbc8167ecaa9a71c6bdeaab6e9568b4"
+    },
+    {
+      "id": "inv.06.v007.edge",
+      "scope": "surface.edge",
+      "domain_salt": "salt-edg-20261226",
+      "expected_sha256": "f54e899becef0d350e04d0a56c510b92cafe32fa0b62264adebbd15575ee4e36"
+    },
+    {
+      "id": "inv.07.provider.policy",
+      "scope": "provider.ingress.policy",
+      "domain_salt": "2a94c6e18f05",
+      "expected_sha256": "afba69623804a7515b1d9d6b10570edd1dc228fae6a8ddf9a3ab1e72728995e9"
+    },
+    {
+      "id": "inv.08.defense.routes",
+      "scope": "defense.route.matrix",
+      "domain_salt": "f05b3d82c19a",
+      "expected_sha256": "634acbcb19a36c659f5379ca6f9abf3bd215634093b129ed6ee5884734f9d734"
+    },
+    {
+      "id": "inv.09.release.version",
+      "scope": "release.version",
+      "domain_salt": "salt-rel-20261226",
+      "expected_sha256": "704a244da551e7c22756b0ea1321725a43cf72f1fdb0f454507a913f1fd86778"
+    },
+    {
+      "id": "inv.10.provenance.root",
+      "scope": "provenance.root",
+      "domain_salt": "salt-pro-20261226",
+      "expected_sha256": "3a064d529f849e1b99e091378bea58d2bdecb7d7f6771c6657a5c038c4953813"
+    },
+    {
+      "id": "inv.11.node.defense",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n11-20261226",
+      "expected_sha256": "79fdd9cbfb47c2d85835e3bc6474455710668dc95a34e29855d7cdb52e02e514"
+    },
+    {
+      "id": "inv.12.node.qualification",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n12-20261226",
+      "expected_sha256": "608e80a1ac8f4f097b2122f4ab72b05673916740332c9314e4bbbf94b3a4003c"
+    },
+    {
+      "id": "inv.13.node.provenance",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n13-20261226",
+      "expected_sha256": "db62d88842e74dd7f1aea3232caf088116b6ebd925a725d122c9fafefa071af0"
+    },
+    {
+      "id": "inv.14.node.opsrelease",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n14-20261226",
+      "expected_sha256": "21511ec8278723e5ef83e00e25654a0715e0cdccf09bcc49dc3180ff1385b99d"
+    },
+    {
+      "id": "inv.15.node.admission",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n15-20261226",
+      "expected_sha256": "af2d65b08ce0af9f0127522c4ba49be280cddbaa68ac57ca955f7d7177d3d63c"
+    },
+    {
+      "id": "inv.16.node.controlplane",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n16-20261226",
+      "expected_sha256": "29aa3edd93a2ed120e3928b1a4a38a31678c22707a7320991379c99fdad7003d"
+    },
+    {
+      "id": "inv.17.node.ledgerfence",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n17-20261226",
+      "expected_sha256": "f82fe5d00dfb57a2e6c589141a133b746d60ab7ba86fffae8248e595dfb9dab1"
+    },
+    {
+      "id": "inv.18.node.strictcodec",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n18-20261226",
+      "expected_sha256": "96ed7c81dad92f63f3787e2e16b04ded2eb9926e898bc2a1788e796167833eed"
+    },
+    {
+      "id": "inv.19.node.cas",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n19-20261226",
+      "expected_sha256": "e83004e5d24320ca6161389162513ba18724a5cb79ce19bc26f90aab7a43eb3b"
+    },
+    {
+      "id": "inv.20.node.d00",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n20-20261226",
+      "expected_sha256": "bf5540ae52cbb55d54401a2918f1cbe08e867b9d610b7eafb6cf3fff9e13bfe2"
+    },
+    {
+      "id": "inv.21.node.v007.edge",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n21-20261226",
+      "expected_sha256": "4eab68f320af11be1e2595fd014b2a4a443dc35de56fb8ad90d46c63fd628dec"
+    },
+    {
+      "id": "inv.22.ci.toolchain",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n22-20261226",
+      "expected_sha256": "001167e83bfa52276f23c2d1b8f6b2ac57957f3bfc1dd51c983449448d7e4cd2"
+    },
+    {
+      "id": "inv.23.admission.contract",
+      "scope": "admission.contract.v2",
+      "domain_salt": "f69a2c4801e5",
+      "expected_sha256": "39e088d20cd2043ee7f8690597b0913e652f9704f877f30e7ee5dd088302febe"
+    },
+    {
+      "id": "inv.24.ledger.fence",
+      "scope": "compliance.scope.v2",
+      "domain_salt": "37e8d1a46b90",
+      "expected_sha256": "714bca2854d0004c10805f35e9612b41eb1e3c2f1b46989156bb7e870f831fd3"
+    },
+    {
+      "id": "inv.25.node.db",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n25-20261226",
+      "expected_sha256": "03d1bc4d1f75aeb7c48b54f2f853df41a6ad5a2af010126174f1703085adfaf7"
+    },
+    {
+      "id": "inv.26.node.web",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n26-20261226",
+      "expected_sha256": "7f6783e89493a2e186a8ff848f5fd5768f3d3860a4e1b8c7ae448a194ec7a1f9"
+    },
+    {
+      "id": "inv.27.frontend.envelope",
+      "scope": "frontend.envelope",
+      "domain_salt": "salt-env-20261226",
+      "expected_sha256": "741c0dba6e84c33ba6da2562c0e3d6b842cf6bed84646f514f41735f05029bc8"
+    },
+    {
+      "id": "inv.28.quant.weights",
+      "scope": "quant.calibration",
+      "domain_salt": "salt-qnt-20261226",
+      "expected_sha256": "9157428fa38470da520daead2e589c777b735aedac19fe20de368cd1c91cc30a"
+    },
+    {
+      "id": "inv.29.llm.prompts",
+      "scope": "llm.prompts",
+      "domain_salt": "salt-prm-20261226",
+      "expected_sha256": "c4eb8df6f6d32bf60de119db9bc63ec65c4eb3414970d85114f4f519aee63357"
+    },
+    {
+      "id": "inv.30.node.quant",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n30-20261226",
+      "expected_sha256": "0e2320743325bc8d7c6a0a044e6f1d67627e8d3305fb9fc76cc599891384cb99"
+    },
+    {
+      "id": "inv.31.node.auth",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n31-20261226",
+      "expected_sha256": "bbb6c02be8379d0e4ee587e6969155494b739bd4430a1590bceec3b003736af2"
+    },
+    {
+      "id": "inv.32.node.policyeval",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n32-20261226",
+      "expected_sha256": "a8efd326521b921d0b7f1682d6ad18eba2616f49ba1e548c965074f0da9cb8dc"
+    },
+    {
+      "id": "inv.33.node.dispatch",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n33-20261226",
+      "expected_sha256": "a54a291aff9127ddff604aa94d19529ee012d361a13c75a369920a4d0e8afbcc"
+    },
+    {
+      "id": "inv.34.node.reconcile",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n34-20261226",
+      "expected_sha256": "42d41bfd972102c992dab7ccea79a8997a363a23c24ce042ed5dd0a83444bc1e"
+    },
+    {
+      "id": "inv.35.node.clearing",
+      "scope": "provenance.node",
+      "domain_salt": "salt-n35-20261226",
+      "expected_sha256": "3dc6ffed4d5ee7385ba86935ceb325f6b4915f594567706d497da9332930b6b2"
+    }
+  ]
+}
